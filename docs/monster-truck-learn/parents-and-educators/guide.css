@@ -1,0 +1,34 @@
+.doc-head p:last-child{max-width:49ch}
+.side a:first-of-type{color:var(--pine)}
+figure{margin:1.65rem 0}
+figure a{display:block;border-radius:1.2rem;overflow:hidden;box-shadow:0 6px 18px #0928411f}
+figcaption{margin-top:.95rem;font-size:1.02rem;line-height:1.45;color:#29536a}
+.finding{background:#e6f5fb;padding:1.1rem 1.4rem;border-left:4px solid #3787ad;border-radius:0 1rem 1rem 0}
+ol{padding-left:1.25rem}
+li::marker{color:#156281;font-weight:700}
+@media(max-width:760px){
+  .side img{display:block;width:2.8rem;margin:0}
+  .side a:first-of-type{width:calc(100% - 4.1rem);font-weight:700}
+  .doc-body{margin-top:1.65rem}
+  .side{gap:.6rem 1.25rem}
+  .doc-head{padding-block:2.1rem}
+}
+@media print{
+  @page{margin:0.55in}
+  body,.doc article{font-size:10pt;line-height:1.3;background:white;color:#12281f}
+  .topbar,.skip,.side,.doc-head:after,footer,dialog{display:none}
+  .wrap{width:100%}
+  .doc-head,.doc-head .wrap,.finding{padding:0;background:none;border:none}
+  .doc-head p:last-child{max-width:none}
+  .doc-head p:last-child:after{content:"fullstackautomation.dev/monster-truck-learn/parents-and-educators/";display:block;margin-top:4pt;color:#156281;font-size:9pt}
+  .doc-head h1{font-size:22pt}
+  .doc-body{display:block;margin:0}
+  .doc article h2,.doc article h2:not(:first-child){margin:12pt 0 5pt;font-size:15pt;break-after:avoid}
+  .doc p+p,.doc li+li,ol,figure{margin:6pt 0 0}
+  figure+p,ol+p{margin-top:6pt}
+  figure{break-inside:avoid;margin:9pt auto;width:58%}
+  figure:first-of-type{width:72%}
+  figure a{border-radius:.4rem;box-shadow:none}
+  figcaption{font-size:9pt;line-height:1.25;margin-top:4pt}
+  #practice{break-before:page}
+}
