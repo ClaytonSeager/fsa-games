@@ -42,24 +42,33 @@ const viewer = document.querySelector('#viewer');
 if (viewer?.showModal) {
   const media = viewer.querySelector('.media');
   const close = viewer.querySelector('button');
+  // Reuse the buffered trailer when a family switches learning stages.
+  const player = document.createElement('video');
+  player.playsInline = true;
+  player.controls = true;
+  player.setAttribute('aria-label', viewer.dataset.videoTitle);
   for (const link of document.querySelectorAll('a[data-view]')) {
     link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
       event.preventDefault();
       const trailer = link.dataset.view === 'trailer';
-      const item = document.createElement(trailer ? 'video' : 'img');
-      item.src = link.href;
+      const item = trailer ? player : document.createElement('img');
+      player.pause();
       if (trailer) {
-        item.playsInline = true;
-        item.controls = true;
-        item.setAttribute('aria-label', viewer.dataset.videoTitle);
-        const captions = document.createElement('track');
-        captions.kind = 'captions';
-        captions.label = 'English';
-        captions.srclang = 'en';
-        captions.src = new URL('trailer.vtt' + link.search, link.href).href;
-        item.append(captions);
+        const source = new URL(link.href);
+        source.hash = '';
+        if (player.src !== source.href || player.error) {
+          player.src = source.href;
+          const captions = document.createElement('track');
+          captions.kind = 'captions';
+          captions.label = 'English';
+          captions.srclang = 'en';
+          captions.src = new URL('trailer.vtt' + link.search, link.href).href;
+          player.replaceChildren(captions);
+        }
+        player.currentTime = link.hash.startsWith('#t=') ? Number(link.hash.slice(3)) : 0;
       } else {
+        item.src = link.href;
         item.alt = link.querySelector('img').alt;
       }
       media.replaceChildren(item);
@@ -75,7 +84,7 @@ if (viewer?.showModal) {
   viewer.addEventListener('close', () => {
     // A previous chapter's close event can arrive after the next one opens.
     if (viewer.open) return;
-    media.querySelector('video')?.pause();
+    player.pause();
     media.replaceChildren();
   });
 }
