@@ -71,6 +71,7 @@ img,video{display:block;max-width:100%;height:auto}
 .catalog{padding-top:2.15rem}
 .flourish{width:.66em;display:inline-block;color:#71a847;vertical-align:top;margin:-.12em 0 0 .1em}
 .games{padding:0;margin:1.7rem 0 0;list-style:none}
+.games li+li{margin-top:1.25rem}
 .game{display:flex;gap:1.8rem;position:relative;align-items:center;isolation:isolate;overflow:hidden;border-radius:1.7rem;background:#eef5e2;box-shadow:inset 0 0 0 1px #1c572315;padding:2rem 2.5rem 2rem 2rem;min-height:13.5rem;transition:box-shadow .25s}
 .app-icon{width:clamp(7rem,10vw,9rem);border-radius:23%;box-shadow:0 4px 10px #482d181f}
 .game-info h3{font-size:clamp(1.8rem,2.5vw,2.4rem)}
@@ -82,10 +83,14 @@ img,video{display:block;max-width:100%;height:auto}
 .friends img:nth-child(2){left:39%;width:19%;bottom:47%;transform:rotate(-7deg)}
 .friends img:nth-child(3){left:53%;width:32%;transform:scaleX(-1)}
 .game .btn{margin-left:auto}
-.game:hover{box-shadow:inset 0 0 0 2px #86ad66}
+a.game:hover{box-shadow:inset 0 0 0 2px #86ad66}
 .game:hover .friends img:first-child{transform:translateY(-5%)}
 .game:hover .friends img:nth-child(2){transform:translateY(-9%) rotate(4deg)}
 .game:hover .friends img:nth-child(3){transform:scaleX(-1) translateY(-5%)}
+.upcoming{background:#e4f5fa}
+.upcoming .eyebrow{color:#146282;margin-bottom:.32rem;font-size:.8rem}
+.upcoming .tag{color:#125474;background:#c2e8f5}
+.game-art{position:absolute;right:0;top:0;z-index:-1;width:50%;height:100%;object-fit:cover;object-position:40% 20%;mask-image:linear-gradient(90deg,transparent,black 28%)}
 .about{display:grid;grid-template-columns:1.45fr 1fr;gap:10%;margin-block:5rem 6rem;align-items:center}
 .about h2{font-size:clamp(2rem,3vw,2.75rem);margin:1rem 0}
 .about p:not(.eyebrow){color:var(--text);max-width:52ch}
@@ -200,6 +205,7 @@ dialog button:hover{background:var(--gold)}
   .hero .actions{width:107%}
   .hero h1{margin-top:.34em}
   .friends{right:13%;width:41%}
+  .game-art{width:40%}
   .game-info p{font-size:.92rem}
   .tag{font-size:.82rem}
   .about{gap:6%}
@@ -239,6 +245,7 @@ dialog button:hover{background:var(--gold)}
   .game .app-icon{width:6.1rem}
   .game .btn{font-size:.96rem;padding:.8rem 1.15rem;min-height:2.8rem}
   .friends{display:none}
+  .game-art{width:32%}
   .game-info p{margin:.32rem 0 .55rem}
   .about,.more,.game-hero .wrap,.lesson,.paths .wrap,.doc-body{grid-template-columns:1fr;gap:2rem}
   .about{margin-block:3.3rem}
@@ -295,8 +302,13 @@ dialog button:hover{background:var(--gold)}
   .friends img:nth-child(2){left:38%;bottom:30%;width:24%}
   .friends img:nth-child(3){left:57%;width:36%}
   .friends img{max-height:93%;object-fit:contain}
+  .game-art{position:static;grid-column:1/-1;max-width:none;width:calc(100% + 2.5rem);height:auto;margin:0 -1.25rem;mask-image:linear-gradient(transparent,black 15%)}
   .game .btn{display:none}
   .doc-head h1{font-size:2.5rem}
+}
+@media(max-width:450px){
+  .upcoming h3{text-wrap:wrap}
+  .upcoming .game-info p span{display:block;font-size:0}
 }
 @media(max-width:385px){
   .brand span{display:none}
@@ -306,6 +318,7 @@ dialog button:hover{background:var(--gold)}
   .game-info h3{font-size:1.44rem}
   .game-info p{font-size:.87rem}
   .game-info p span{margin:0 .12em}
+  .game-art{width:calc(100% + 2rem);margin-inline:-1rem}
   .shots figure{grid-template-columns:41% 1fr;gap:5%}
   .shots figcaption p:not(.eyebrow){font-size:1rem}
 }
