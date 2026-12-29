@@ -47,9 +47,9 @@
 .play-circle .icon{width:50%;height:50%;margin-left:6%}
 .duration{right:.8rem;bottom:.8rem;color:white;background:#041d31e0;font-size:.95rem;font-weight:600;padding:.38rem .55rem;border-radius:.4rem}
 .rescue-video:hover .play-circle{transform:scale(1.08)}
-.routes{background:#e6f5fb}
+.routes,.doc-head{background:#e6f5fb}
 .routes .flourish{color:#3787ad}
-.routes .eyebrow,.rescue .eyebrow{color:#156281}
+.routes .eyebrow,.rescue .eyebrow,.doc-head .eyebrow,.learning .eyebrow{color:#156281}
 .truck-shots{display:grid;grid-template-columns:repeat(3,1fr);gap:2.8rem 3%;margin-top:2.4rem}
 .truck-shots a{transition:transform .25s}
 .truck-shots a:hover{transform:translateY(-4px)}
@@ -58,16 +58,32 @@
 .more{border-top:0}
 .helpers img{width:4.6rem;border-radius:50%}
 .links a{overflow-wrap:anywhere}
+.learning{display:grid;grid-template-columns:1fr 1fr;gap:7%;border-top:1px solid var(--rule);padding-block:3.7rem 4.5rem}
+.learning h2{font-size:clamp(1.9rem,2.45vw,2.55rem)}
+.stages{padding:0;margin-top:1.4rem}
+.stages li{display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;border-top:1px solid var(--rule);padding:1rem 0;color:var(--text);list-style:none}
+.stages strong{color:var(--pine)}
 @media(max-width:935px){
   .truck-shots{grid-template-columns:repeat(2,1fr)}
   .rescue{grid-template-columns:1fr 1fr}
 }
 @media(max-width:760px){
   .rescue{grid-template-columns:1fr;gap:2rem}
+  .learning{grid-template-columns:1fr;gap:1.6rem;padding-block:2.7rem}
   .play-circle{width:3.5rem;height:3.5rem}
   .truck-shots h3{margin-top:1rem;font-size:1.38rem}
+}
+@media(max-width:600px),(min-width:761px) and (max-width:935px){
+  .stages li{grid-template-columns:1fr;gap:.25rem;font-size:1.08rem}
 }
 @media(max-width:600px){
   .truck-shots{grid-template-columns:1fr;gap:2rem;margin-top:1.7rem}
   .duration{right:.6rem;bottom:.6rem;font-size:.85rem}
+}
+
+/* Support and privacy */
+@media(min-width:936px){
+  .doc-head{position:relative}
+  .doc-head .wrap{padding-right:min(39%,32rem)}
+  .doc-head:after{content:"";position:absolute;inset:0 0 0 auto;width:min(47%,calc(50% - 5rem));background:url(../assets/banana-bay.webp) 46% 20%/cover;mask-image:linear-gradient(90deg,transparent,black 29%)}
 }
