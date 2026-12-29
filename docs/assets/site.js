@@ -52,7 +52,7 @@ if (viewer?.showModal) {
       if (trailer) {
         item.playsInline = true;
         item.controls = true;
-        item.setAttribute('aria-label', 'Find the next bloom. Sprout Spots gameplay trailer.');
+        item.setAttribute('aria-label', viewer.dataset.videoTitle);
         const captions = document.createElement('track');
         captions.kind = 'captions';
         captions.label = 'English';
@@ -63,7 +63,7 @@ if (viewer?.showModal) {
         item.alt = link.querySelector('img').alt;
       }
       media.replaceChildren(item);
-      viewer.setAttribute('aria-label', trailer ? 'Sprout Spots trailer' : 'Game screenshot');
+      viewer.setAttribute('aria-label', trailer ? viewer.dataset.videoTitle : 'Game screenshot');
       viewer.showModal();
       close.focus();
       if (trailer) item.play().catch(() => { /* Native controls remain available. */ });

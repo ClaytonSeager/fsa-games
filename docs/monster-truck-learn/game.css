@@ -1,0 +1,73 @@
+/* Banana Bay */
+.truck-hero{background:#082f4c}
+.truck-hero h1{width:100%;margin:1rem 0 1.35rem}
+.truck-hero .scene:before{display:none}
+.truck-hero .scene img{left:25%;object-position:45% 35%}
+.truck-hero .scene:after{background:linear-gradient(90deg,#082f4c 25%,#082f4cdc 35%,#082f4c00 55%)}
+.truck-hero .platform{color:#e0f6ff}
+.truck-hero .btn .play{width:1.1em;height:1.1em}
+.truck-hero .btn.secondary{background:#07284375}
+.truck-hero .btn.secondary:hover{background:#265570}
+@media(min-width:1690px){
+  .truck-hero .scene img{left:calc(50% - 26rem)}
+  .truck-hero .scene:after{background:linear-gradient(90deg,#082f4c calc(50% - 18rem),transparent calc(50% + 5rem))}
+}
+@media(min-width:641px) and (max-width:1100px){
+  .truck-hero h1{width:92%}
+  .truck-hero .scene img{object-position:30% 35%}
+}
+@media(max-width:935px){
+  .truck-hero .actions{width:115%}
+  .truck-hero .scene:after{background:linear-gradient(90deg,#082f4c 25%,#082f4cd9 39%,transparent 54%)}
+}
+@media(max-width:760px){
+  .truck-hero .actions{width:120%}
+  .truck-hero .scene img{left:22%}
+}
+@media(max-width:640px){
+  .truck-hero .scene{aspect-ratio:1.7}
+  .truck-hero .scene img{left:0;object-position:center}
+  .truck-hero .scene:after{background:linear-gradient(transparent 56%,#082f4c 100%)}
+  .truck-hero .eyebrow{display:flex;justify-content:center}
+  .truck-hero h1{max-width:24rem;margin:1rem auto}
+  .truck-hero .actions{width:100%}
+  .truck-hero .btn{padding:.82rem 1rem}
+}
+@media(max-width:385px){
+  .truck-hero .btn{padding:.7rem .75rem;gap:.3rem}
+}
+
+/* Snow Rescue and the screenshot gallery */
+.rescue{max-width:var(--max);grid-template-columns:1fr 1.3fr;gap:6%}
+.rescue-video,.truck-shots a{display:block;border-radius:1.2rem;overflow:hidden;box-shadow:0 6px 18px #0928411f}
+.rescue-video{position:relative;background:#082f4c}
+.rescue-video img,.truck-shots img{width:100%}
+.play-circle,.duration{position:absolute;display:grid;place-items:center;line-height:1;box-shadow:0 3px 14px #051f3b59}
+.play-circle{inset:0;margin:auto;width:4.5rem;height:4.5rem;background:var(--gold);color:#082f4c;border-radius:50%;transition:transform .2s}
+.play-circle .icon{width:50%;height:50%;margin-left:6%}
+.duration{right:.8rem;bottom:.8rem;color:white;background:#041d31e0;font-size:.95rem;font-weight:600;padding:.38rem .55rem;border-radius:.4rem}
+.rescue-video:hover .play-circle{transform:scale(1.08)}
+.routes{background:#e6f5fb}
+.routes .flourish{color:#3787ad}
+.routes .eyebrow,.rescue .eyebrow{color:#156281}
+.truck-shots{display:grid;grid-template-columns:repeat(3,1fr);gap:2.8rem 3%;margin-top:2.4rem}
+.truck-shots a{transition:transform .25s}
+.truck-shots a:hover{transform:translateY(-4px)}
+.truck-shots h3{margin:1.4rem 0 .55rem}
+.truck-shots figcaption p:not(.eyebrow){font-size:1.1rem}
+.more{border-top:0}
+.helpers img{width:4.6rem;border-radius:50%}
+.links a{overflow-wrap:anywhere}
+@media(max-width:935px){
+  .truck-shots{grid-template-columns:repeat(2,1fr)}
+  .rescue{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  .rescue{grid-template-columns:1fr;gap:2rem}
+  .play-circle{width:3.5rem;height:3.5rem}
+  .truck-shots h3{margin-top:1rem;font-size:1.38rem}
+}
+@media(max-width:600px){
+  .truck-shots{grid-template-columns:1fr;gap:2rem;margin-top:1.7rem}
+  .duration{right:.6rem;bottom:.6rem;font-size:.85rem}
+}
