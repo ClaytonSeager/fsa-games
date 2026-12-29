@@ -62,7 +62,10 @@
 .learning h2{font-size:clamp(1.9rem,2.45vw,2.55rem)}
 .stages{padding:0;margin-top:1.4rem}
 .stages li{display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;border-top:1px solid var(--rule);padding:1rem 0;color:var(--text);list-style:none}
-.stages strong{color:var(--pine)}
+.stage-link{display:flex;flex-direction:column;align-items:flex-start;align-self:start;gap:.15rem;color:var(--pine)}
+.stage-link span{display:inline-flex;align-items:center;gap:.22rem;color:#156281;font-size:1rem;font-weight:620}
+.stage-link .icon{width:1em;height:1em}
+.stage-link:hover span{text-decoration:underline;text-underline-offset:.18em}
 @media(max-width:935px){
   .truck-shots{grid-template-columns:repeat(2,1fr)}
   .rescue{grid-template-columns:1fr 1fr}
@@ -75,6 +78,7 @@
 }
 @media(max-width:600px),(min-width:761px) and (max-width:935px){
   .stages li{grid-template-columns:1fr;gap:.25rem;font-size:1.08rem}
+  .stage-link{flex-direction:row;align-items:center;justify-content:space-between;min-height:2.75rem}
 }
 @media(max-width:600px){
   .truck-shots{grid-template-columns:1fr;gap:2rem;margin-top:1.7rem}

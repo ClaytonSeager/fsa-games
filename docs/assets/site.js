@@ -57,7 +57,7 @@ if (viewer?.showModal) {
         captions.kind = 'captions';
         captions.label = 'English';
         captions.srclang = 'en';
-        captions.src = new URL('trailer.vtt', link.href).href;
+        captions.src = new URL('trailer.vtt' + link.search, link.href).href;
         item.append(captions);
       } else {
         item.alt = link.querySelector('img').alt;
@@ -73,6 +73,8 @@ if (viewer?.showModal) {
     if (event.target === viewer) viewer.close();
   });
   viewer.addEventListener('close', () => {
+    // A previous chapter's close event can arrive after the next one opens.
+    if (viewer.open) return;
     media.querySelector('video')?.pause();
     media.replaceChildren();
   });
